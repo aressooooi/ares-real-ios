@@ -5,9 +5,10 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
       - name: Extract project
         run: unzip -q ARES_REAL_V17_iOS_Project.zip -d project
@@ -28,7 +29,9 @@ jobs:
           test -d "$APP_PATH"
           tar -czf ARES_REAL_Appetize.tar.gz -C "$(dirname "$APP_PATH")" "$(basename "$APP_PATH")"
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload simulator build
+        uses: actions/upload-artifact@v4
         with:
           name: ARES_REAL_Appetize
           path: ARES_REAL_Appetize.tar.gz
+          retention-days: 7
