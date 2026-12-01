@@ -1,0 +1,34 @@
+name: Build ARES REAL for Appetize
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract project
+        run: unzip -q ARES_REAL_V17_iOS_Project.zip -d project
+
+      - name: Build iOS app
+        run: |
+          xcodebuild \
+            -project project/AresReal.xcodeproj \
+            -scheme AresReal \
+            -sdk iphonesimulator \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Package app
+        run: |
+          APP_PATH=build/Build/Products/Release-iphonesimulator/ARES_REAL.app
+          test -d "$APP_PATH"
+          tar -czf ARES_REAL_Appetize.tar.gz -C "$(dirname "$APP_PATH")" "$(basename "$APP_PATH")"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARES_REAL_Appetize
+          path: ARES_REAL_Appetize.tar.gz
