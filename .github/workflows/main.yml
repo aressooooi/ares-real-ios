@@ -25,11 +25,22 @@ jobs:
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: Package app
+      - name: Validate and package app
         run: |
-          APP_PATH=build/Build/Products/Release-iphonesimulator/ARES_REAL.app
+          set -euxo pipefail
+          APP_PATH="$GITHUB_WORKSPACE/build/Build/Products/Release-iphonesimulator/ARES_REAL.app"
           test -d "$APP_PATH"
-          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" ARES_REAL_Appetize.zip
+          test -f "$APP_PATH/Info.plist"
+          EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
+          test -f "$APP_PATH/$EXECUTABLE"
+          plutil -lint "$APP_PATH/Info.plist"
+          echo "App bundle contents:"
+          find "$APP_PATH" -maxdepth 2 -print
+          cd "$(dirname "$APP_PATH")"
+          /usr/bin/zip -r -X "$GITHUB_WORKSPACE/ARES_REAL_Appetize.zip" "ARES_REAL.app"
+          echo "Archive contents:"
+          /usr/bin/unzip -l "$GITHUB_WORKSPACE/ARES_REAL_Appetize.zip"
+          /usr/bin/unzip -Z1 "$GITHUB_WORKSPACE/ARES_REAL_Appetize.zip" | grep -E '^ARES_REAL\.app/Info\.plist$'
 
       - name: Upload simulator build
         uses: actions/upload-artifact@v4
