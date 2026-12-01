@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101820">
+<title>ARES REAL | Operations</title>
+<link rel="preconnect" href="https://unpkg.com">
+
+<style>
+:root{--bg:#0b1117;--panel:#121c25;--panel2:#17232e;--line:#263642;--muted:#8fa1af;--text:#edf3f7;--blue:#45b8ee;--cyan:#6bd8e8;--green:#42c99a;--amber:#f0b65c;--red:#ef7373}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:248px 1fr}
+.sidebar{background:#0e171f;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column}
+.brand{padding:5px 12px 28px;border-bottom:1px solid var(--line)}.brand-name{font-size:25px;font-weight:800;letter-spacing:3px}.brand-sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.demo-tag{display:inline-flex;align-items:center;gap:7px;margin:19px 10px 13px;padding:6px 9px;border:1px solid #315044;border-radius:5px;color:#7ce0b7;font-size:10px;letter-spacing:1px}
+.dot{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 9px var(--green)}
+.nav-label{font-size:10px;color:#657988;letter-spacing:1.5px;padding:12px 12px 7px}
+.nav button{width:100%;display:flex;align-items:center;gap:12px;background:transparent;color:#aebdc8;border:0;border-radius:7px;padding:11px 12px;text-align:left;margin:2px 0}
+.nav button:hover,.nav button.active{background:#1a2a36;color:#fff}.nav .ico{width:19px;text-align:center;font-size:16px;color:var(--blue)}
+.side-foot{margin-top:auto;padding:17px 12px 4px;color:#718492;font-size:11px;border-top:1px solid var(--line)}
+.main{min-width:0}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#0e171f}
+.breadcrumb{color:var(--muted);font-size:12px}.breadcrumb b{color:var(--text);font-weight:600}
+.user{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:31px;height:31px;border-radius:50%;background:#203d50;display:grid;place-items:center;color:#8edcff;font-weight:700}
+.content{padding:29px 32px 40px;max-width:1600px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:23px}.eyebrow{font-size:10px;color:var(--blue);letter-spacing:1.8px;font-weight:700}.page-head h1{font-size:25px;margin:5px 0 4px;letter-spacing:-.5px}.page-head p{margin:0;color:var(--muted);font-size:12px}
+.date{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:8px 11px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:17px 18px;min-height:111px}
+.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{color:var(--blue);font-size:16px}.stat strong{display:block;font-size:25px;margin-top:9px;letter-spacing:-.5px}.stat small{color:#778b99;font-size:10px}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:9px;overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panel-head h3{font-size:13px;margin:0;font-weight:650}.panel-head span{font-size:10px;color:var(--muted)}
+.map-wrap{height:365px;position:relative;background:#15232c}.map-label{position:absolute;z-index:500;top:12px;left:12px;background:#101a22eF;border:1px solid #3b4c57;border-radius:5px;padding:7px 10px;font-size:10px;letter-spacing:.6px;pointer-events:none}.map-legend{position:absolute;z-index:500;bottom:12px;left:12px;background:#101a22eF;border:1px solid #3b4c57;border-radius:5px;padding:8px 10px;color:#c4d0d8;font-size:10px;pointer-events:none}
+#map,#map2{height:100%;width:100%;position:relative;overflow:hidden;background:#172630}.sat-tiles{position:absolute;inset:0;overflow:hidden;background:#1b2a32}.sat-tile{position:absolute;width:256px;height:256px;max-width:none;pointer-events:none}.sat-marker{position:absolute;z-index:8;width:18px;height:18px;border:3px solid #fff0c7;border-radius:50%;background:#e99d38;box-shadow:0 0 0 8px #e99d3833,0 0 22px #f0a83e;transform:translate(-50%,-50%)}.sat-map-status{position:absolute;z-index:9;right:10px;top:10px;background:#101a22ef;border:1px solid #3b4c57;border-radius:5px;padding:6px 9px;color:#d7e5ec;font-size:10px}.sat-zoom{position:absolute;z-index:9;right:10px;bottom:12px;display:flex;flex-direction:column;gap:4px}.sat-zoom button{width:30px;height:30px;border:1px solid #526572;border-radius:4px;background:#101a22ef;color:#fff;font-size:18px}
+.activity{padding:4px 18px 10px}.activity-row{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid #22313b}.activity-row:last-child{border:0}.activity-mark{width:28px;height:28px;flex:none;border-radius:7px;background:#1b3442;color:var(--blue);display:grid;place-items:center}.activity-text{min-width:0}.activity-text b{display:block;font-size:11px;font-weight:600}.activity-text small{color:var(--muted);font-size:10px}.activity-time{margin-left:auto;color:#718391;font-size:10px;white-space:nowrap}
+.notice{margin-top:16px;border:1px solid #594b30;background:#211d16;color:#d7c39e;border-radius:7px;padding:11px 14px;font-size:11px}
+.page{display:none}.page.active{display:block}
+.form-panel{padding:20px}.form-panel h2{font-size:18px;margin:0 0 5px}.form-panel>p{color:var(--muted);font-size:12px;margin:0 0 20px}
+.field-label{display:block;font-size:11px;color:#aab9c4;margin-bottom:7px}.phone-row{display:flex;gap:9px}.phone-row input{flex:1;min-width:0;background:#0d161e;border:1px solid #344652;border-radius:6px;padding:12px 13px;color:white;outline:none}.phone-row input:focus{border-color:var(--blue);box-shadow:0 0 0 2px #45b8ee20}
+.primary{border:0;border-radius:6px;background:#208fc0;color:#fff;padding:0 18px;font-weight:650}.primary:hover{background:#2ba5d9}.primary:disabled{opacity:.5;cursor:not-allowed}
+.help{color:#8193a0;font-size:10px;margin-top:8px}.scan-box{display:none;margin-top:20px;background:#0e171f;border:1px solid var(--line);border-radius:7px;padding:16px}.scan-box.show{display:block}.scan-top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:12px}.scan-state{color:var(--cyan)}.progress{height:5px;background:#263641;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#258fc4,#6bd8e8);transition:width .5s}.scan-log{font:11px/1.9 Consolas,monospace;color:#91a9b7;margin-top:12px;min-height:112px;white-space:pre-line}.result{display:none;margin-top:14px;padding:13px;border:1px solid #315044;background:#14251f;border-radius:6px}.result.show{display:block}.result b{color:#7ce0b7}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}.service-card{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.service-card h3{margin:0 0 5px;font-size:14px}.service-card p{margin:0;color:var(--muted);font-size:11px}.service-card .service-icon{font-size:20px;color:var(--blue);margin-bottom:12px}.service-card button{margin-top:15px;background:#1b3442;border:1px solid #315064;color:#bceaff;border-radius:5px;padding:8px 11px;font-size:11px}
+.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;font-size:11px}.data-table th,.data-table td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap}.data-table th{color:#8295a2;font-weight:500}.status{padding:4px 7px;border-radius:4px;background:#1c382e;color:#7bd9ae;font-size:10px}
+
+.wa-layout{display:grid;grid-template-columns:minmax(260px,.72fr) minmax(0,1.45fr);gap:16px}
+.wa-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+
+.wa-logo svg{width:30px;height:30px;display:block}
+
+.wa-phone-wrap{margin-top:18px;padding:18px 10px 12px;border:1px solid #2a3b45;border-radius:10px;background:radial-gradient(ellipse at 50% 25%,#1a2c35 0%,#0b131a 68%);display:flex;justify-content:center}
+.wa-phone{width:238px}
+.wa-phone-frame{position:relative;padding:7px;border:2px solid #7a858d;border-radius:36px;background:linear-gradient(135deg,#46525a,#090d11 30%,#34414a);box-shadow:0 22px 42px #000b,inset 0 0 0 2px #0a0e12}
+.wa-phone-island{position:absolute;z-index:4;top:12px;left:50%;transform:translateX(-50%);width:78px;height:19px;border-radius:14px;background:#05080b;box-shadow:inset 0 0 0 1px #111}
+.wa-phone-statusbar{height:32px;padding:3px 12px 0;display:flex;justify-content:space-between;color:#e9f2f4;font-size:9px;font-weight:700;background:#102c25;border-radius:28px 28px 0 0}
+.wa-phone-screen{overflow:hidden;border-radius:0 0 28px 28px;background:#0d1b18;min-height:365px}
+.wa-phone-appbar{height:49px;display:flex;align-items:center;gap:7px;padding:0 9px;background:#145b43;color:white}
+.wa-phone-back{font-size:22px}.wa-phone-appicon{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#25b978;font-size:13px}
+.wa-phone-appbar b{display:block;font-size:10px}.wa-phone-appbar small{display:block;color:#c0e6d5;font-size:7px;letter-spacing:.4px}.wa-phone-menu{margin-left:auto;font-size:18px}
+.wa-phone-profile{display:flex;align-items:center;gap:8px;padding:10px;background:#132b24;color:#eff9f3}
+.wa-phone-avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:#287c5b;font-size:12px;font-weight:700}
+.wa-phone-profile b{display:block;font-size:9px}.wa-phone-profile small{display:block;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a9c9b9;font-size:7px;margin-top:3px}
+.wa-phone-online{margin-left:auto;color:#79d8a7;font-size:7px}
+.wa-phone-chatbg{height:238px;padding:12px 8px;background-color:#0c1c17;background-image:radial-gradient(#315044 0.7px,transparent .7px);background-size:13px 13px;display:flex;flex-direction:column;gap:10px}
+.wa-phone-date{align-self:center;padding:4px 8px;border-radius:5px;background:#1c3029;color:#b7c9bf;font-size:7px}
+.wa-phone-bubble{position:relative;max-width:88%;padding:8px;border-radius:8px 8px 8px 2px;background:#1d342b;color:#e2eee7;font-size:8px;line-height:1.6;box-shadow:0 2px 3px #0003}
+.wa-phone-bubble small{font-size:7px;color:#a9c5b5}.wa-phone-bubble time{display:block;text-align:right;color:#9ab5a5;font-size:6px;margin-top:3px}
+.wa-phone-bubble-out{align-self:flex-end;background:#075b43;border-radius:8px 8px 2px 8px}
+.wa-phone-inputbar{height:37px;display:flex;align-items:center;gap:8px;padding:0 8px;background:#13251e;color:#c9d8cf;font-size:11px}
+.wa-phone-inputbar div{flex:1;background:#20372d;border-radius:15px;padding:6px 10px;color:#91a99a;font-size:8px}
+.wa-phone-home{height:4px;width:58px;border-radius:5px;background:#9ca8a8;margin:7px auto 2px}
+.wa-phone-caption{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;color:#91a6b0;font-size:8px;letter-spacing:1px}
+.wa-phone-led{width:6px;height:6px;border-radius:50%;background:#42c99a;box-shadow:0 0 8px #42c99a}
+
+.wa-device-head{height:20px;display:flex;align-items:center;justify-content:space-between;color:#718894;font-size:8px;letter-spacing:1px;padding:0 5px 7px}
+.wa-device-camera{width:34px;height:4px;border-radius:8px;background:#253640}
+.wa-device-signal{color:#39c98b;letter-spacing:2px}
+.wa-device-screen{min-height:172px;border-radius:7px;background:linear-gradient(160deg,#102b25,#0b1719 65%);padding:13px;position:relative;overflow:hidden}
+.wa-device-app{display:flex;align-items:center;gap:7px;color:#e7f6ee;font-size:12px}
+.wa-mini-logo{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#20b875;color:white;font-size:13px}
+.wa-device-app small{margin-left:auto;color:#69c99d;font-size:8px;letter-spacing:1px}
+.wa-device-chat{display:flex;align-items:center;gap:8px;margin-top:16px;padding:9px;background:#19372e;border-radius:7px;color:#e7f6ee}
+.wa-chat-avatar{width:27px;height:27px;border-radius:50%;background:#247c5a;display:grid;place-items:center;font-weight:700}
+.wa-device-chat b{display:block;font-size:10px}.wa-device-chat small{display:block;color:#9cb9ab;font-size:9px;margin-top:2px}.wa-online{margin-left:auto;color:#76d9a9;font-size:8px}
+.wa-device-message{margin:10px 0 0 28px;background:#204638;color:#e4f4eb;padding:8px 10px;border-radius:7px;font-size:10px;line-height:1.6}
+.wa-device-message small{color:#b1cdbd;font-size:9px}
+.wa-device-status{margin-top:12px;padding-top:9px;border-top:1px solid #294239;color:#79cba3;font-size:9px}
+
+.wa-logo{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#32d17e,#087d52);font-size:24px;color:#fff;box-shadow:0 5px 22px #21c77830}
+.wa-brand b{display:block;font-size:16px}.wa-brand small{display:block;color:#78909d;font-size:9px;letter-spacing:1.3px;margin-top:2px}
+.wa-input{width:100%;background:#0d161e;border:1px solid #344652;border-radius:6px;padding:12px 13px;color:#fff;outline:none}
+.wa-input:focus{border-color:#35c887;box-shadow:0 0 0 2px #35c88720}
+.wa-options{display:flex;flex-direction:column;gap:5px;padding:13px 0;color:#8194a1;font-size:10px}.wa-options b{color:#c7d4dc;font-size:11px}
+.wa-start{width:100%;height:43px;background:#168b60}.wa-start:hover{background:#1ca875}
+.wa-stop{width:100%;height:38px;margin-top:8px;border:1px solid #40515c;border-radius:6px;background:#17232c;color:#b7c5ce}.wa-stop:disabled{opacity:.4;cursor:not-allowed}
+.wa-disclaimer{font-size:10px;color:#8497a4;line-height:1.6;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}
+.wa-console-inner{padding:17px;background:#0b1117}
+.wa-console-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.wa-console-top small{display:block;color:#748995;font-size:9px;letter-spacing:1.2px}.wa-console-top b{display:block;font-size:12px;margin-top:4px}.wa-state{font-size:9px;letter-spacing:1px;color:#7ed9b0;border:1px solid #315b49;background:#14271f;padding:6px 8px;border-radius:4px}
+.wa-live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#42c99a;margin-right:6px;box-shadow:0 0 8px #42c99a}
+.wa-progress{height:5px;background:#263640;border-radius:8px;overflow:hidden}.wa-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#168b60,#58dfaa);transition:width .35s}
+.wa-count{display:flex;align-items:center;gap:7px;padding:10px 0;color:#dce7ec}.wa-count span:first-child{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}.wa-count small{font-size:9px;color:#748995;letter-spacing:1px}.wa-percent{margin-left:auto!important;font-size:11px!important;color:#70d7a9!important}
+.wa-stream{height:350px;overflow:auto;background:#05090d;border:1px solid #24333d;border-radius:6px;padding:12px;font:12px/1.8 Consolas,monospace}
+.wa-line{display:flex;align-items:center;gap:10px;padding:3px 5px;border-bottom:1px solid #14212a;color:#e16b70;animation:waIn .22s ease-out}.wa-line .wa-index{color:#627986;min-width:34px}.wa-line .wa-code{font-size:14px;font-weight:700;letter-spacing:2px;color:#ff777d}.wa-line .wa-tag{margin-left:auto;color:#8a9ba5;font-size:9px;letter-spacing:.6px}
+.wa-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#718592;text-align:center;gap:7px}.wa-empty span{font-size:30px;color:#39c98b}.wa-empty b{font:600 12px Inter,Arial;color:#b6c5ce}.wa-empty small{font:10px Inter,Arial}
+.wa-console-foot{display:flex;justify-content:space-between;gap:8px;margin-top:11px;color:#68818e;font-size:8px;letter-spacing:.8px}
+@keyframes waIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.wa-layout{grid-template-columns:1fr}.wa-stream{height:300px}}
+
+#toast{position:fixed;right:22px;bottom:22px;background:#172630;border:1px solid #3b596a;color:#d9e8ef;padding:12px 16px;border-radius:7px;font-size:12px;display:none;z-index:2000}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px 5px 10px;border:0;display:flex;align-items:center;justify-content:space-between}.brand-name{font-size:20px}.brand-sub{margin:0}.demo-tag,.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:5px}.nav button{white-space:nowrap;width:auto;padding:9px 11px;font-size:11px}.nav button .ico{width:auto}.topbar{height:52px;padding:0 17px}.content{padding:22px 16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-main{grid-template-columns:1fr}.map-wrap{height:310px}}
+@media(max-width:520px){.page-head{display:block}.date{display:inline-block;margin-top:12px}.stats{gap:9px}.stat{padding:13px;min-height:96px}.stat strong{font-size:21px}.two-col{grid-template-columns:1fr}.phone-row{flex-direction:column}.phone-row .primary{padding:12px}.map-wrap{height:280px}}
+
+/* Video reference: compact iPhone simulator shell with a warm red metallic rim */
+.wa-phone-frame.wa-iphone-video{
+  border:5px solid #b84b55!important;
+  border-radius:43px!important;
+  padding:8px!important;
+  background:linear-gradient(145deg,#f27b82 0%,#8e2637 45%,#d85d68 100%)!important;
+  box-shadow:0 0 0 2px #f2a0a4,0 24px 55px rgba(0,0,0,.58),inset 0 0 0 1px rgba(255,255,255,.35)!important;
+}
+.wa-phone-frame.wa-iphone-video .wa-phone-screen{border-radius:31px!important;overflow:hidden}
+.wa-phone-frame.wa-iphone-video .wa-phone-island{z-index:5;background:#08090d;box-shadow:0 1px 4px #000}
+.wa-phone-frame.wa-iphone-video .wa-phone-statusbar{background:#f8f8f8;color:#111}
+.wa-phone-frame.wa-iphone-video .wa-phone-appbar{background:#f7f7f7;color:#111;border-bottom:1px solid #e7e7e7}
+.wa-phone-frame.wa-iphone-video .wa-phone-profile{background:#fff;color:#111}
+.wa-phone-frame.wa-iphone-video .wa-phone-profile small{color:#777}
+.wa-phone-frame.wa-iphone-video .wa-phone-chatbg{background-color:#e9e2d8;background-image:radial-gradient(rgba(110,95,75,.10) .7px,transparent .7px);background-size:9px 9px}
+.wa-phone-frame.wa-iphone-video .wa-phone-inputbar{background:#f7f7f7;color:#666}
+.wa-attempt-note{font-size:10px;color:#91a6b9;margin-top:10px;line-height:1.5}
+.wa-stream .wa-attempt{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid rgba(130,160,185,.12);font-family:ui-monospace,monospace}
+.wa-attempt .num{color:#72879a;font-size:10px}.wa-attempt code{color:#e8f3fb;font-size:14px;letter-spacing:2px}
+.wa-attempt .status{font-size:9px;color:#8da0af}.wa-attempt .status:before{content:'✓ ';color:#53c99a}
+
+
+.wa-phone-frame.wa-iphone-video{width:310px!important;max-width:100%;padding:9px!important;border-radius:48px!important;border:5px solid #747b83!important;background:linear-gradient(135deg,#dce0e4 0%,#5b626b 18%,#171b20 48%,#8b929a 82%,#333940 100%)!important;box-shadow:0 0 0 2px #f6b6b9,0 30px 70px #0009,inset 0 0 0 1px #ffffff88!important}
+.wa-phone-frame.wa-iphone-video .wa-phone-screen{height:555px!important;min-height:555px!important;position:relative!important;border-radius:34px!important;overflow:hidden!important;background:#14152e!important}
+.wa-phone-frame.wa-iphone-video .wa-phone-island{top:14px!important;z-index:20!important;width:88px!important;height:25px!important;border-radius:18px!important;background:#050505!important}
+.wa-phone-frame.wa-iphone-video .wa-phone-statusbar{height:38px!important;padding:7px 18px 0!important;background:transparent!important;color:white!important;position:absolute!important;top:0;left:0;right:0;z-index:18}
+.ios-home{height:100%;padding:53px 16px 20px;background:linear-gradient(160deg,#1c70a5,#7a5ed0 42%,#f05d9e 68%,#24b9c4);display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.ios-widgets{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ios-widget{height:84px;border-radius:17px;padding:12px;background:#ffffff30;backdrop-filter:blur(12px);border:1px solid #ffffff35;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 1px 4px #0005}.ios-widget b{font-size:19px}.ios-widget small{font-size:10px}
+.ios-appgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 7px;margin:25px 0}.ios-app{border:0;background:transparent;color:#fff;display:flex;align-items:center;flex-direction:column;gap:4px;min-width:0;padding:0;text-shadow:0 1px 3px #0008}.ios-app small{font-size:9px;white-space:nowrap}
+.app-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:25px;box-shadow:0 3px 8px #0004}.photos{background:conic-gradient(#ff5b5b,#ffcc54,#68d391,#4ba6ff,#b56bdb,#ff5b5b)}.calendar{background:#fff;color:#e34d4d;font-size:23px;font-weight:800}.maps{background:#fff}.camera{background:linear-gradient(145deg,#ddd,#555)}.notes{background:#fff;color:#e6b93e}.settings{background:linear-gradient(145deg,#cdd4dc,#68717c)}.mail{background:#fff;color:#278de0}.clockapp{background:#20232b;color:#fff}.whatsapp-icon{background:#20c86a;color:#fff;border-radius:14px}.appstore{background:#168de0;color:#fff}.music{background:linear-gradient(145deg,#f34b83,#8e45b9);color:#fff}.wallet{background:#242630;color:#fff}
+.ios-dock{height:73px;border-radius:23px;background:#ffffff38;backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-around;padding:8px}.phoneapp{background:#2bc56b;color:#fff}.safariapp{background:linear-gradient(145deg,#fff,#67b7ef);color:#167ac1}.messagesapp{background:#35ce70;color:#fff}
+.ios-whatsapp{display:none;position:absolute;inset:0;background:#efeae2;flex-direction:column;padding-top:38px}.ios-whatsapp.open{display:flex;animation:iosOpen .22s ease-out}@keyframes iosOpen{from{transform:scale(.92);opacity:.5}to{transform:scale(1);opacity:1}}
+.ios-whatsapp .wa-phone-appbar{height:57px;flex:none;background:#f7f7f7!important;color:#111!important;display:flex;align-items:center;padding:0 12px;gap:9px}.ios-whatsapp .wa-phone-back{border:0;background:none;color:#1686d7;font-size:29px;padding:0 5px}.ios-whatsapp .wa-phone-profile{flex:none}.ios-whatsapp .wa-phone-chatbg{flex:1;min-height:0;overflow:auto}.ios-whatsapp .wa-phone-inputbar{flex:none}.ios-app.whatsapp-launch{cursor:pointer}
+
+/* Reference-matched dark verification screen (visual-only UI mockup) */
+.ios-whatsapp{display:none;position:absolute;inset:0;background:#080808;color:#f7f7f7;flex-direction:column;padding:0!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.ios-whatsapp.open{display:flex;animation:verifyIn .18s ease-out}
+@keyframes verifyIn{from{opacity:.5;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+.verify-status{height:57px;flex:none;padding:11px 22px 0;display:flex;justify-content:space-between;align-items:flex-start;font-size:15px;font-weight:750;letter-spacing:.1px}
+.verify-status span{font-size:13px;color:#f4f4f4}.verify-status strong{font-size:12px;background:#e8e8e8;color:#111;border-radius:6px;padding:1px 5px}
+.verify-nav{height:72px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 17px}
+.verify-nav button{width:43px;height:43px;border-radius:50%;border:1px solid #303030;background:#171717;color:#f7f7f7;font-size:39px;line-height:32px;font-weight:300;padding:0 0 5px}
+.verify-nav span{width:43px;height:43px;border-radius:50%;border:1px solid #303030;background:#171717;display:grid;place-items:center;font-size:18px;letter-spacing:2px}
+.verify-content{padding:13px 16px 0;text-align:center}
+.verify-title{font-size:22px;line-height:1.2;font-weight:780;letter-spacing:-.65px;margin:0 auto 25px;white-space:nowrap}
+.verify-content p{font-size:16px;line-height:1.48;font-weight:520;margin:0 auto;max-width:100%;letter-spacing:-.25px}
+.verify-content p b{font-weight:780}
+.verify-code{display:flex;align-items:center;justify-content:center;gap:6px;margin:48px auto 0;max-width:100%}
+.verify-code span{width:42px;height:51px;flex:0 1 42px;border-radius:11px;background:#242626;border:1px solid #242626}
+.verify-code span:first-child{border:3px solid #f5f5f5;background:#242626}
+.verify-code i{font-style:normal;font-size:25px;font-weight:800;margin:0 0px;color:#f6f6f6}
+.verify-help{font-size:16px;font-weight:760;margin-top:67px;white-space:nowrap;letter-spacing:-.3px}
+.verify-demo-label{font-size:8px;letter-spacing:1.3px;color:#777;margin-top:34px}
+@media(max-width:340px){.verify-title{font-size:19px}.verify-content p{font-size:14px}.verify-code{gap:4px}.verify-code span{height:44px}.verify-help{font-size:14px}}
+
+/* refined iPhone hardware frame + compact verification view */
+.wa-phone-frame.wa-iphone-video{position:relative;border-radius:43px!important;padding:7px!important;border-width:4px!important}
+.wa-phone-frame.wa-iphone-video:before{content:"";position:absolute;left:-7px;top:118px;width:4px;height:54px;border-radius:4px 0 0 4px;background:linear-gradient(#aeb4ba,#4b5158)}
+.wa-phone-frame.wa-iphone-video:after{content:"";position:absolute;right:-7px;top:142px;width:4px;height:75px;border-radius:0 4px 4px 0;background:linear-gradient(#b9bec4,#4c535b)}
+.wa-phone-frame.wa-iphone-video .wa-phone-screen{height:555px!important;min-height:555px!important;border-radius:34px!important}
+.wa-phone-frame.wa-iphone-video .wa-phone-island{top:10px!important;width:82px!important;height:21px!important}
+.ios-whatsapp{inset:0!important}
+.verify-status{height:46px!important;padding:12px 19px 0!important;justify-content:flex-end!important}
+.status-icons{display:flex;align-items:center;gap:8px;font-style:normal}
+.signal-bars{font-style:normal;font-size:10px;letter-spacing:-2px;color:#f5f5f5}
+.wifi-symbol{font-style:normal;font-size:17px;font-weight:900;transform:rotate(0deg);line-height:12px}
+.battery-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:30px;height:14px;border:1.5px solid #eee;border-radius:4px;font-style:normal}
+.battery-icon:after{content:"";position:absolute;right:-4px;width:2px;height:6px;background:#eee;border-radius:0 2px 2px 0}
+.battery-icon b{font-size:8px;line-height:1;color:#111;background:#eee;border-radius:2px;padding:1px 3px}
+.verify-nav{height:63px!important}
+.verify-content{padding-top:7px!important}
+.verify-title{font-size:20px!important;margin-bottom:19px!important}
+.verify-content p{font-size:14px!important;max-width:265px!important}
+.verify-code{gap:5px!important;margin-top:39px!important}
+.verify-code span{height:45px!important;flex-basis:37px!important;width:37px!important;border-radius:10px!important}
+.verify-code i{font-size:22px!important}
+.verify-help{margin-top:51px!important;font-size:14px!important}
+.verify-demo-label{margin-top:25px!important}
+.wa-dual-stream{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:350px}
+.wa-dual-stream section{min-width:0;border:1px solid #263844;border-radius:7px;background:#05090d;overflow:hidden;display:flex;flex-direction:column}
+.wa-dual-stream header{height:36px;flex:none;display:flex;align-items:center;gap:7px;padding:0 9px;border-bottom:1px solid #1e303b;color:#dbe7ed;font-size:10px;font-weight:800;letter-spacing:.7px}
+.wa-dual-stream header small{margin-left:auto;color:#8295a1;font-size:8px}
+.lane-dot{width:7px;height:7px;border-radius:50%;background:#4ed1a0;box-shadow:0 0 8px #4ed1a0}
+.lane-dot.right{background:#4eb8ee;box-shadow:0 0 8px #4eb8ee}
+.lane-list{padding:7px;overflow:auto;min-height:0;font:10px/1.6 Consolas,monospace}
+.lane-row{padding:7px 4px;border-bottom:1px solid #15232c;display:flex;flex-direction:column;gap:2px;animation:waIn .2s ease-out}
+.lane-row b{font-size:12px;letter-spacing:1px;color:#f0f6fa}
+.lane-row small{font-size:8px;color:#7f929f}
+.lane-empty{height:100%;display:grid;place-items:center;color:#6f8492;font-size:10px}
+@media(max-width:850px){.wa-dual-stream{height:300px}}
+#location{display:none!important}
+
+/* Reference-inspired iPhone verification view */
+.wa-phone-frame.wa-iphone-video{width:310px!important;padding:7px!important;border:3px solid #9da3a9!important;border-radius:43px!important;background:linear-gradient(130deg,#e4e7e9,#42484f 15%,#080a0c 40%,#aeb4ba 78%,#30353b)!important;box-shadow:0 0 0 1px #d1d5d8,0 26px 60px #000c,inset 0 0 0 1px #fff8!important}
+.wa-phone-frame.wa-iphone-video .wa-phone-screen{height:555px!important;min-height:555px!important;border-radius:34px!important;background:#000!important}
+.wa-phone-frame.wa-iphone-video .wa-phone-island{top:10px!important;width:85px!important;height:22px!important;background:#030303!important;border:1px solid #191919}
+.ios-whatsapp{background:#000!important;color:#f7f7f7!important}
+.verify-status{height:47px!important;padding:11px 20px 0!important;justify-content:space-between!important;font-size:15px!important}
+.verify-status> b{font-size:15px!important}
+.status-icons{display:flex;align-items:center;gap:8px;font-style:normal}
+.signal-bars{font-style:normal;font-size:10px;letter-spacing:-2px;color:#fff}
+.wifi-symbol{font-style:normal;font-size:17px;font-weight:900;line-height:12px}
+.battery-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;width:29px;height:14px;border:1.5px solid #eee;border-radius:4px;font-style:normal}
+.battery-icon:after{content:"";position:absolute;right:-4px;width:2px;height:6px;background:#eee;border-radius:0 2px 2px 0}
+.battery-icon b{font-size:8px;line-height:1;color:#111;background:#eee;border-radius:2px;padding:1px 3px}
+.verify-nav{height:60px!important;padding:0 17px!important}
+.verify-nav button,.verify-nav span{width:43px;height:43px;border-radius:50%;border:1px solid #303030;background:#171717;color:#fff;display:grid;place-items:center}
+.verify-nav button{font-size:34px;line-height:1;padding:0 0 4px}
+.verify-nav span{font-size:18px;letter-spacing:2px}
+.verify-content{padding:6px 15px 0!important;text-align:center}
+.verify-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 28px;font-size:22px;font-weight:750}
+.verify-wa-mark{width:36px;height:36px;border:3px solid #28d76b;border-radius:50%;display:grid;place-items:center;color:#28d76b;font-size:22px;transform:rotate(-15deg)}
+.verify-title{font-size:20px!important;white-space:normal!important;margin-bottom:18px!important;letter-spacing:-.5px}
+.verify-content p{font-size:14px!important;line-height:1.45!important;max-width:270px!important}
+.verify-code{gap:5px!important;margin-top:35px!important}
+.verify-code span{width:36px!important;height:46px!important;flex:0 1 36px!important;border-radius:10px!important;background:#202222!important;border:1px solid #202222!important}
+.verify-code span.active{border:2px solid #25d366!important;position:relative}
+.verify-code span.active:after{content:"";height:22px;width:2px;background:#25d366;display:block;margin:10px auto;animation:caretBlink 1s steps(2) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.verify-code i{font-size:22px!important;margin:0 1px!important}
+.verify-help{color:#25d366!important;font-size:14px!important;margin-top:48px!important}
+.verify-demo-label{font-size:7px!important;color:#707070!important;margin-top:23px!important;letter-spacing:1px}
+.wa-phone-home{height:17px!important;background:#000!important;position:relative}
+.wa-phone-home:after{content:"";display:block;width:105px;height:4px;border-radius:4px;background:#fff;margin:7px auto 0}
+
+/* Final single-phone layout: no fake home screen, no split side streams */
+.wa-phone-frame.wa-iphone-video{width:360px!important;max-width:100%;padding:8px!important;border:3px solid #aeb4ba!important;border-radius:48px!important;background:linear-gradient(130deg,#e5e8eb 0%,#525960 14%,#080a0c 38%,#b8bec3 75%,#363c43 100%)!important;box-shadow:0 0 0 1px #d7dadd,0 28px 64px #000c,inset 0 0 0 1px #fff8!important}
+.wa-phone-frame.wa-iphone-video:before{content:"";position:absolute;left:-7px;top:130px;width:4px;height:52px;border-radius:4px 0 0 4px;background:linear-gradient(#c6cbd0,#4b5158)}
+.wa-phone-frame.wa-iphone-video:after{content:"";position:absolute;right:-7px;top:170px;width:4px;height:76px;border-radius:0 4px 4px 0;background:linear-gradient(#c6cbd0,#4b5158)}
+.wa-phone-frame.wa-iphone-video .wa-phone-screen{height:650px!important;min-height:650px!important;border-radius:38px!important;background:#000!important;overflow:hidden!important}
+.wa-phone-frame.wa-iphone-video .wa-phone-island{top:11px!important;width:90px!important;height:23px!important;border:1px solid #191919;background:#030303!important}
+.ios-whatsapp{display:flex!important;position:absolute;inset:0;background:#000!important;color:#f7f7f7!important;flex-direction:column;padding:0!important}
+.verify-status{height:54px!important;padding:14px 22px 0!important;justify-content:space-between!important;font-size:15px!important}
+.verify-status>b{font-size:15px!important}
+.verify-nav{height:70px!important;padding:0 17px!important}
+.verify-content{padding:8px 17px 0!important}
+.verify-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 32px;font-size:24px;font-weight:750}
+.verify-wa-mark{width:38px;height:38px;border:3px solid #25d366;border-radius:50%;display:grid;place-items:center;color:#25d366;font-size:23px;transform:rotate(-15deg)}
+.verify-title{font-size:22px!important;white-space:normal!important;margin-bottom:20px!important}
+.verify-content p{font-size:15px!important;line-height:1.5!important;max-width:300px!important}
+.verify-code{gap:6px!important;margin-top:42px!important}
+.verify-code span{width:39px!important;height:51px!important;flex:0 1 39px!important;border-radius:11px!important;background:#222424!important;border:1px solid #222424!important}
+.verify-code span.active{border:2px solid #25d366!important}
+.verify-help{color:#25d366!important;font-size:15px!important;margin-top:58px!important}
+.verify-demo-label{font-size:8px!important;color:#777!important;margin-top:30px!important}
+.wa-phone-wrap{display:flex!important;justify-content:center!important;align-items:flex-start!important;padding:22px 12px!important}
+.wa-phone{width:100%!important;display:flex;justify-content:center}
+.wa-dual-stream{display:none!important}
+.wa-stream{display:block!important;height:350px!important}
+@media(max-width:760px){.wa-phone-frame.wa-iphone-video{width:320px!important}.wa-phone-frame.wa-iphone-video .wa-phone-screen{height:585px!important;min-height:585px!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div><div class="brand-name">ARES REAL</div><div class="brand-sub">DIGITAL OPERATIONS</div></div></div>
+  <div class="demo-tag"><span class="dot"></span> DEMO ORTAMI</div>
+  <div class="nav-label">ÇALIŞMA ALANI</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span> Genel Bakış</button>
+    <button data-page="social"><span class="ico">◎</span> Sosyal Medya</button>
+    <button data-page="whatsapp"><span class="ico">◉</span> WhatsApp Kod Simülasyonu</button>
+    <button data-page="history"><span class="ico">▤</span> İşlem Geçmişi</button>
+  </nav>
+  <div class="side-foot">ARES REAL · Tüm işlemler demo amaçlıdır<br>© 2026 ARES REAL</div>
+</aside>
+<main class="main">
+  <header class="topbar"><div class="breadcrumb">Panel / <b id="crumb">Genel Bakış</b></div><div class="user"><span>Yönetici</span><div class="avatar">A</div></div></header>
+  <div class="content">
+    <section class="page active" id="dashboard">
+      <div class="page-head"><div><div class="eyebrow">OPERASYON MERKEZİ</div><h1>Genel Bakış</h1><p>Platformdaki demo faaliyetlerin özeti.</p></div><div class="date" id="today">01 Aralık 2026</div></div>
+            <div class="stats">
+        <div class="stat"><div class="stat-top">Toplam işlem <span class="stat-icon">▤</span></div><strong>1.284</strong><small>Demo kayıtları</small></div>
+        <div class="stat"><div class="stat-top">Toplam kazanç <span class="stat-icon">₺</span></div><strong>₺845.600</strong><small>Örnek gösterim verisi</small></div>
+        <div class="stat"><div class="stat-top">Devam eden <span class="stat-icon">◷</span></div><strong>17</strong><small>Simüle edilen işlemler</small></div>
+        <div class="stat"><div class="stat-top">Tamamlanan <span class="stat-icon">✓</span></div><strong>1.267</strong><small>Demo kayıtları</small></div>
+      </div>
+      <div class="grid-main">
+        <div class="panel"><div class="panel-head"><h3>İstanbul uydu haritası</h3><span>GENEL GÖRÜNÜM · DEMO</span></div><div class="map-wrap"><div class="map-label">● İSTANBUL / UYDU GÖRÜNÜMÜ</div><div id="map"></div><div class="map-legend">Harita işaretçileri örnek gösterim noktalarıdır.</div></div></div>
+        <div class="panel"><div class="panel-head"><h3>Son aktiviteler</h3><span>ÖRNEK KAYITLAR</span></div><div class="activity">
+          <div class="activity-row"><div class="activity-mark">⌖</div><div class="activity-text"><b>Konum simülasyonu oluşturuldu</b><small>İstanbul · Kadıköy</small></div><div class="activity-time">21:42</div></div>
+          <div class="activity-row"><div class="activity-mark">◎</div><div class="activity-text"><b>Profil güvenlik kontrolü</b><small>Instagram · Demo</small></div><div class="activity-time">20:18</div></div>
+          <div class="activity-row"><div class="activity-mark">✓</div><div class="activity-text"><b>Rapor tamamlandı</b><small>Hesap güvenliği · Demo</small></div><div class="activity-time">19:56</div></div>
+          <div class="activity-row"><div class="activity-mark">⌁</div><div class="activity-text"><b>Yeni analiz kaydı</b><small>TikTok · Demo</small></div><div class="activity-time">18:31</div></div>
+        </div></div>
+      </div>
+      <div class="notice">Bilgilendirme: Paneldeki işlem sayıları, gelirler, aktiviteler ve harita işaretçileri tasarım demosu için hazırlanmış örnek verilerdir.</div>
+    </section>
+
+    <section class="page" id="location">
+      <div class="page-head"><div><div class="eyebrow">HARİTA ARAÇLARI</div><h1>Konum Simülasyonu</h1><p>Telefon numarasıyla gerçek konum bulunmaz. Bu ekran yalnızca arayüz simülasyonudur.</p></div></div>
+      <div class="grid-main">
+        <div class="panel"><div class="panel-head"><h3>Numara sorgulama simülasyonu</h3><span>DEMO</span></div><div class="form-panel">
+          <h2>Telefon numarası</h2><p>Bir numara girerek Türkiye haritası üzerindeki örnek tarama animasyonunu başlat.</p>
+          <label class="field-label" for="phone">Telefon numarası</label>
+          <div class="phone-row"><input id="phone" type="tel" placeholder="+90 5XX XXX XX XX" maxlength="20"><button class="primary" id="startScan">Simülasyonu başlat</button></div>
+          <div class="help">Girilen numara kaydedilmez ve herhangi bir konum servisine gönderilmez.</div>
+          <div class="scan-box" id="scanBox"><div class="scan-top"><b>Türkiye genelinde aşamalı demo taraması</b><span class="scan-state" id="scanState">Hazırlanıyor...</span></div><div class="progress"><span id="progressBar"></span></div><div class="scan-log" id="scanLog">Sistem hazırlanıyor...</div><div class="result" id="scanResult"><b>✓ Demo tamamlandı</b><div style="font-size:11px;color:#b7c9c0;margin-top:5px">Örnek sonuç: Gazi Caddesi No: 6, Şeyh Şamil Mahallesi, Selçuklu / Konya</div><div style="font-size:10px;color:#82998d;margin-top:4px">Bu, önceden tanımlanmış yaklaşık demo alanıdır; telefon numarasıyla ilişkili değildir.</div></div></div>
+        </div></div>
+        <div class="panel"><div class="panel-head"><h3>Uydu haritası</h3><span>KONYA · SELÇUKLU</span></div><div class="map-wrap" style="height:430px"><div class="map-label" id="satelliteStatus">UYDU GÖRÜNÜMÜ · BEKLEMEDE</div><div id="map2"></div><div class="map-legend">Harita ve tarama noktaları demo amaçlıdır.</div></div></div>
+      </div>
+      <div class="notice">Gizlilik notu: Telefon numarası tek başına bir kişinin GPS konumunu veya canlı yerini göstermez. Gerçek konum paylaşımı için kişinin açık rızası ve cihazın izin verdiği paylaşım araçları gerekir.</div>
+    </section>
+
+    <section class="page" id="social">
+      <div class="page-head"><div><div class="eyebrow">PLATFORM ARAÇLARI</div><h1>Sosyal Medya</h1><p>Herkese açık bilgiler ve hesap güvenliği için demo modülleri.</p></div></div>
+      <div class="two-col">
+        <div class="service-card"><div class="service-icon">◎</div><h3>Instagram</h3><p>Herkese açık profil bilgileri ve hesap güvenliği kontrol listesi.</p><button onclick="toast('Instagram güvenlik kontrolü demo modülüdür.')">Güvenlik kontrolünü aç</button></div>
+        <div class="service-card"><div class="service-icon">◉</div><h3>WhatsApp</h3><p>Gizlilik ayarları, bağlı cihazlar ve hesap koruma rehberi.</p><button onclick="toast('WhatsApp gizlilik rehberi demo modülüdür.')">Gizlilik rehberini aç</button></div>
+        <div class="service-card"><div class="service-icon">f</div><h3>Facebook</h3><p>Herkese açık sayfa ve profil görünürlüğü kontrolü.</p><button onclick="toast('Facebook analiz ekranı demo modülüdür.')">Profil analizini aç</button></div>
+        <div class="service-card"><div class="service-icon">♪</div><h3>TikTok</h3><p>Herkese açık içerik ve hesap güvenliği değerlendirmesi.</p><button onclick="toast('TikTok analiz ekranı demo modülüdür.')">Hesap kontrolünü aç</button></div>
+      </div>
+      <div class="notice">Bu modüller hesaplara giriş yapmaz, gizli profilleri açmaz, mesajlara erişmez ve platformların güvenlik mekanizmalarını aşmaz.</div>
+    </section>
+
+
+    <section class="page" id="whatsapp">
+      <div class="page-head"><div><div class="eyebrow">WHATSAPP · GÜVENLİK DEMOSU</div><h1>Kod Akışı Simülasyonu</h1><p>Gerçek hesaba bağlanmayan, yalnızca görsel amaçlı yerel demo.</p></div><div class="date">LOCAL DEMO</div></div>
+      <div class="wa-layout">
+        <div class="panel wa-control">
+          <div class="panel-head"><h3>Simülasyon ayarları</h3><span>ARES REAL</span></div>
+          <div class="form-panel">
+            <div class="wa-brand"><div class="wa-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3.2A12.2 12.2 0 0 0 5.5 21.6L4 28l6.6-1.7A12.2 12.2 0 1 0 16 3.2Zm0 22.1c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.9 1 1-3.8-.3-.4A9.8 9.8 0 1 1 16 25.3Zm5.4-7.3c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.1 8.1 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.2-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.7 5.8 5c.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4s-.3-.2-.6-.4Z"/></svg></div><div><b>WhatsApp</b><small>CODE FLOW / DEMO MODE</small></div></div>
+            <label class="field-label" for="waPhone">Telefon numarası (görsel etiket)</label>
+            <input id="waPhone" class="wa-input" type="tel" maxlength="20" placeholder="+90 5XX XXX XX XX">
+            <div class="help">Numara sadece ekranda gösterilir; hiçbir yere gönderilmez veya sorgulanmaz.</div>
+            <div class="wa-phone-wrap">
+              <div class="wa-phone">
+                <div class="wa-phone-frame wa-iphone-video">
+                  <div class="wa-phone-island"></div>
+                  <div class="wa-phone-statusbar"><span>9:41</span><span>●●●　 Wi-Fi　▰</span></div>
+                  <div class="wa-phone-screen">
+<div class="ios-whatsapp open" id="iosWhatsapp">
+  <div class="verify-status"><b id="verifyClock">22:37</b><span class="status-icons"><i class="signal-bars">▮▮▮▮</i><i class="wifi-symbol">◔</i><i class="battery-icon"><b>37</b></i></span></div>
+  <div class="verify-nav"><button id="iosBack" aria-label="Geri">‹</button><span>•••</span></div>
+  <div class="verify-content">
+    <div class="verify-brand"><span class="verify-wa-mark">☎</span><b>WhatsApp</b></div>
+    <div class="verify-title">Telefon numaranızı doğrulayın</div>
+    <p><b>iPhone 17 Pro Max</b> cihazınızdaki WhatsApp uygulamasına gönderdiğimiz 6 haneli kodu girin.</p>
+    <div class="verify-code" aria-label="Altı haneli örnek kod alanı">
+      <span class="active"></span><span></span><span></span><i>−</i><span></span><span></span><span></span>
+    </div>
+    <div class="verify-help">Doğrulama kodunu almadınız mı?</div>
+    <div class="verify-demo-label">ARES REAL · YEREL ARAYÜZ DEMOSU</div>
+  </div>
+</div>
+</div></div>
+                  <div class="wa-phone-home"></div>
+                </div>
+                <div class="wa-phone-caption"><span class="wa-phone-led"></span> iOS SİMÜLATÖRÜ · YEREL DEMO</div>
+              </div>
+            </div>
+            <div class="wa-options"><span>Simülasyon hızı</span><b>Yavaş · gerçek zamanlı görünüm</b></div>
+            <button class="primary wa-start" id="waStart">▶ Simülasyonu başlat</button>
+            <button class="wa-stop" id="waStop" disabled>■ Durdur</button>
+            <div class="wa-disclaimer">Bu bir animasyondur. WhatsApp'a bağlanmaz, doğrulama kodu istemez/göndermez, hesaplara erişmez ve gerçek kod denemesi yapmaz.</div>
+          </div>
+        </div>
+        <div class="panel wa-console">
+          <div class="panel-head"><h3>Sırayla kod gösterimi</h3><span><i class="wa-live-dot"></i> YEREL DEMO SİSTEMİ</span></div>
+          <div class="wa-console-inner">
+            <div class="wa-console-top"><div><small>HEDEF ETİKETİ</small><b id="waTarget">Numara bekleniyor</b></div><div class="wa-state" id="waState">HAZIR</div></div>
+            <div class="wa-progress"><span id="waProgress"></span></div>
+            <div class="wa-count"><span id="waCount">0</span><small> / 60 GÖRSEL KAYIT</small><span class="wa-percent" id="waPercent">0%</span></div>
+            <div class="wa-stream" id="waStream">
+              <div class="wa-empty"><span>⌁</span><b>Demo akışı beklemede</b><small>Başlatıldığında örnek diziler sırayla gösterilir.</small></div>
+            </div>
+            <div class="wa-console-foot"><span>● ŞİFRELEME GÖRSELİ: AKTİF</span><span>GERÇEK İSTEK: YOK</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="notice">Güvenlik ve gizlilik: Buradaki altı haneli diziler rastgele üretilen örnek metinlerdir. Gerçek doğrulama kodları değildir; WhatsApp hesabında denenmez ve hiçbir sunucuya gönderilmez.</div>
+    </section>
+
+    <section class="page" id="history">
+      <div class="page-head"><div><div class="eyebrow">KAYIT MERKEZİ</div><h1>İşlem Geçmişi</h1><p>Örnek işlem kayıtları ve durumları.</p></div></div>
+      <div class="panel table-wrap"><table class="data-table"><thead><tr><th>İŞLEM NO</th><th>İŞLEM TÜRÜ</th><th>PLATFORM</th><th>TARİH</th><th>DURUM</th></tr></thead><tbody>
+      <tr><td>AR-10284</td><td>Konum simülasyonu</td><td>Harita</td><td>01.12.2026 21:42</td><td><span class="status">Tamamlandı · Demo</span></td></tr>
+      <tr><td>AR-10283</td><td>Güvenlik kontrolü</td><td>Instagram</td><td>01.12.2026 20:18</td><td><span class="status">Tamamlandı · Demo</span></td></tr>
+      <tr><td>AR-10282</td><td>Gizlilik rehberi</td><td>WhatsApp</td><td>01.12.2026 19:56</td><td><span class="status">Tamamlandı · Demo</span></td></tr>
+      <tr><td>AR-10281</td><td>Profil değerlendirme</td><td>TikTok</td><td>01.12.2026 18:31</td><td><span class="status">Tamamlandı · Demo</span></td></tr>
+      </tbody></table></div>
+      <div class="notice">Bu tabloda yer alan kayıtlar örnektir; gerçek müşteri veya işlem verisi içermez.</div>
+    </section>
+  </div>
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+const names={dashboard:'Genel Bakış',location:'Konum Simülasyonu',social:'Sosyal Medya',whatsapp:'WhatsApp Kod Simülasyonu',history:'İşlem Geçmişi'};
+document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(btn.dataset.page).classList.add('active');
+  document.getElementById('crumb').textContent=names[btn.dataset.page];
+  setTimeout(()=>{if(window.map1)map1.render();if(window.map2)map2.setView([41.0082,28.9784],10);},250);
+}));
+
+function makeMap(id,zoom){
+ const el=document.getElementById(id); if(!el)return null;
+ el.innerHTML='<div class="sat-tiles"></div><div class="sat-map-status">UYDU GÖRÜNTÜSÜ YÜKLENİYOR</div><div class="sat-zoom"><button type="button">+</button><button type="button">−</button></div>';
+ const tiles=el.querySelector('.sat-tiles'),status=el.querySelector('.sat-map-status');
+ const map={lat:41.0082,lon:28.9784,zoom:zoom,marker:null};
+ function xy(lat,lon,z){const n=2**z,r=lat*Math.PI/180;return{x:(lon+180)/360*n,y:(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n}}
+ map.render=function(){
+  const w=el.clientWidth||500,h=el.clientHeight||350,z=Math.max(3,Math.min(17,map.zoom)),c=xy(map.lat,map.lon,z),cx=Math.floor(c.x),cy=Math.floor(c.y),ox=w/2-(c.x-cx)*256,oy=h/2-(c.y-cy)*256;
+  tiles.innerHTML='';let loaded=0,failed=0;
+  for(let dx=-Math.ceil(w/512)-1;dx<=Math.ceil(w/512)+1;dx++)for(let dy=-Math.ceil(h/512)-1;dy<=Math.ceil(h/512)+1;dy++){
+   const x=cx+dx,y=cy+dy;if(y<0||y>=2**z)continue;
+   const img=document.createElement('img');img.className='sat-tile';img.alt='';img.draggable=false;img.style.left=(ox+dx*256)+'px';img.style.top=(oy+dy*256)+'px';
+   img.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`;
+   img.onload=()=>{loaded++;status.textContent='UYDU GÖRÜNTÜSÜ · '+loaded+' KARE YÜKLENDİ'};
+   img.onerror=()=>{failed++;if(failed>2)status.textContent='UYDU KAYNAĞINA ERİŞİLEMİYOR · İNTERNETİ KONTROL EDİN'};
+   tiles.appendChild(img);
+  }
+  if(map.marker){const q=xy(map.marker[0],map.marker[1],z),m=document.createElement('div');m.className='sat-marker';m.style.left=(ox+(q.x-cx)*256)+'px';m.style.top=(oy+(q.y-cy)*256)+'px';tiles.appendChild(m)}
+ };
+ map.setView=(center,z)=>{map.lat=center[0];map.lon=center[1];if(z!==undefined)map.zoom=z;map.render()};
+ map.setDemoMarker=(lat,lon)=>{map.marker=[lat,lon];map.render()};
+ const zoomButtons=el.querySelectorAll('.sat-zoom button');
+ zoomButtons[0].onclick=()=>map.setView([map.lat,map.lon],map.zoom+1);
+ zoomButtons[1].onclick=()=>map.setView([map.lat,map.lon],map.zoom-1);
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,lat:map.lat,lon:map.lon};el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointerup',()=>drag=null);
+ el.addEventListener('pointermove',e=>{if(!drag)return;const scale=360/(256*2**map.zoom);map.lat=Math.max(-80,Math.min(80,drag.lat+(e.clientY-drag.y)*scale));map.lon=drag.lon-(e.clientX-drag.x)*scale*Math.cos(map.lat*Math.PI/180);map.render()});
+ map.render();return map;
+}
+window.addEventListener('load',()=>{window.map1=makeMap('map',10);window.map2=makeMap('map2',10);window.addEventListener('resize',()=>{map1&&map1.render();map2&&map2.render()})});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+const start=document.getElementById('startScan');
+start.addEventListener('click',()=>{
+ const phone=document.getElementById('phone').value.trim();
+ if(phone.length<5){toast('Lütfen geçerli görünümlü bir numara gir.');return}
+ const box=document.getElementById('scanBox'),bar=document.getElementById('progressBar'),log=document.getElementById('scanLog'),state=document.getElementById('scanState'),result=document.getElementById('scanResult');
+ box.classList.add('show');result.classList.remove('show');start.disabled=true;bar.style.width='0%';const satLabel=document.getElementById('satelliteStatus');if(satLabel)satLabel.textContent='UYDU GÖRÜNTÜSÜ YÜKLENİYOR · DEMO';if(window.map2){map2.setView([39.2,34.8],5);}
+ const steps=[
+  'Sorgu oturumu hazırlanıyor...\\n',
+  'Numara biçimi kontrol ediliyor...\\n',
+  'Türkiye uydu harita katmanı yükleniyor...\\n',
+  'İç Anadolu Bölgesi harita görünümü hazırlanıyor...\\n',
+  'İl listesi inceleniyor: Konya · Ankara · Aksaray...\\n',
+  'Konya ili uydu haritası açılıyor...\\n',
+  'Selçuklu ilçesi ayrıntılandırılıyor...\\n',
+  'Şeyh Şamil Mahallesi çevresi yakınlaştırılıyor...\\n',
+  'Gazi Caddesi No: 6 için demo alanı işaretleniyor...\\n',
+  'Demo taraması tamamlandı.\\n'
+ ];
+ let i=0;log.textContent='';
+ let demoMarker=null, demoTrail=null;
+ const satelliteStatus=document.getElementById('satelliteStatus');
+ const scanViews=[
+  {center:[39.2,34.8],zoom:5,label:'TÜRKİYE GENELİ · DEMO TARAMA'},
+  null,
+  {center:[39.2,34.8],zoom:5,label:'TÜRKİYE GENELİ · DEMO TARAMA'},
+  {center:[38.5,33.2],zoom:7,label:'İÇ ANADOLU BÖLGESİ · DEMO'},
+  {center:[37.8714,32.4846],zoom:10,label:'KONYA · UYDU GÖRÜNÜMÜ'},
+  {center:[37.8714,32.4846],zoom:11,label:'KONYA / SELÇUKLU · DEMO'},
+  {center:[37.943991,32.498918],zoom:13,label:'ŞEYH ŞAMİL MAHALLESİ · DEMO YAKINLAŞTIRMA'},
+  {center:[37.943991,32.498918],zoom:15,label:'GAZİ CADDESİ NO: 6 · YAKLAŞIK DEMO ALANI'},
+  {center:[37.943991,32.498918],zoom:16,label:'GAZİ CADDESİ NO: 6 · DEMO NOKTASI'},
+  {center:[37.943991,32.498918],zoom:16,label:'DEMO TARAMASI TAMAMLANDI'}
+ ];
+ const timer=setInterval(()=>{
+  log.textContent+=steps[i];bar.style.width=((i+1)/steps.length*100)+'%';state.textContent=(i===steps.length-1?'Tamamlandı':'Analiz ediliyor...');
+  const view=scanViews[i];
+  if(view && window.map2){
+   map2.setView(view.center,view.zoom);
+   if(satelliteStatus)satelliteStatus.textContent=view.label;
+   if(i===7){
+    map2.setDemoMarker(37.943991,32.498918);
+   }
+  }
+  i++;if(i>=steps.length){clearInterval(timer);result.classList.add('show');start.disabled=false}
+ },2200);
+});
+document.getElementById('phone').addEventListener('keydown',e=>{if(e.key==='Enter')start.click()});
+const dashboardPhone=document.getElementById('dashboardPhone');
+const dashboardSearch=document.getElementById('dashboardSearch');
+function launchDashboardSearch(){
+ const value=dashboardPhone.value.trim();
+ if(value.length<5){toast('Lütfen telefon numarasını gir.');dashboardPhone.focus();return}
+ document.querySelector('[data-page="location"]').click();
+ document.getElementById('phone').value=value;
+ setTimeout(()=>start.click(),180);
+}
+dashboardSearch.addEventListener('click',launchDashboardSearch);
+dashboardPhone.addEventListener('keydown',e=>{if(e.key==='Enter')launchDashboardSearch()});
+
+
+
+const waStart=document.getElementById('waStart'),waStop=document.getElementById('waStop');
+const waPhone=document.getElementById('waPhone'),waStream=document.getElementById('waStream');
+let waTimer=null,waIndex=0;
+function stopWaDemo(){
+ if(waTimer){clearInterval(waTimer);waTimer=null}
+ waStart.disabled=false;waStop.disabled=true;
+ const st=document.getElementById('waState');if(st)st.textContent=waIndex>=60?'DEMO TAMAMLANDI':'DURDURULDU';
+}
+waStart.addEventListener('click',()=>{
+ const phone=waPhone.value.trim();
+ if(phone.length<5){toast('Önce gösterilecek telefon numarasını gir.');waPhone.focus();return}
+ if(waTimer)clearInterval(waTimer);
+ waIndex=0;waStream.innerHTML='';waStart.disabled=true;waStop.disabled=false;
+ document.getElementById('waTarget').textContent=phone+' · YEREL DEMO';
+ document.getElementById('waDeviceNumber').textContent=phone;
+ document.getElementById('waPhoneMessage').textContent='Yerel arayüz demosu çalışıyor';
+ document.getElementById('waState').textContent='DEMO ÇALIŞIYOR';
+ document.getElementById('waProgress').style.width='0%';
+ document.getElementById('waCount').textContent='0';
+ document.getElementById('waPercent').textContent='0%';
+ const cells=[...document.querySelectorAll('.verify-code span')];
+ waTimer=setInterval(()=>{
+  waIndex++;
+  const raw=String(Math.floor(Math.random()*1000000)).padStart(6,'0');
+  const pretty=raw.slice(0,3)+' - '+raw.slice(3);
+  cells.forEach((cell,i)=>{cell.textContent=raw[i];cell.classList.toggle('active',i===Math.min(waIndex%6,5));});
+  const row=document.createElement('div');row.className='wa-line';
+  row.innerHTML='<span class="wa-index">#'+String(waIndex).padStart(2,'0')+'</span><span class="wa-code"></span><span class="wa-tag">ÖRNEK DİZİ · DEMO</span>';
+  row.querySelector('.wa-code').textContent=pretty;
+  waStream.prepend(row);
+  const pct=Math.round(waIndex/60*100);
+  document.getElementById('waProgress').style.width=pct+'%';
+  document.getElementById('waCount').textContent=String(waIndex);
+  document.getElementById('waPercent').textContent=pct+'%';
+  document.getElementById('waDeviceStatus').textContent='Yerel örnek animasyonu · gerçek kod denemesi yok';
+  document.getElementById('waPhoneMessage').textContent='Örnek dizi: '+pretty;
+  if(waIndex>=60){stopWaDemo();document.getElementById('waState').textContent='DEMO TAMAMLANDI'}
+ },1150);
+});
+waStop.addEventListener('click',stopWaDemo);
+
+const d=new Date();document.getElementById('today').textContent=d.toLocaleDateString('tr-TR',{day:'2-digit',month:'long',year:'numeric'});
+</script>
+</body>
+</html>
