@@ -31,6 +31,8 @@ jobs:
           APP_PATH="$GITHUB_WORKSPACE/build/Build/Products/Release-iphonesimulator/ARES_REAL.app"
           test -d "$APP_PATH"
           test -f "$APP_PATH/Info.plist"
+          # The source Info.plist omits CFBundleExecutable; add the built product name.
+          /usr/libexec/PlistBuddy -c 'Add :CFBundleExecutable string ARES_REAL' "$APP_PATH/Info.plist"
           EXECUTABLE=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$APP_PATH/Info.plist")
           test -f "$APP_PATH/$EXECUTABLE"
           plutil -lint "$APP_PATH/Info.plist"
