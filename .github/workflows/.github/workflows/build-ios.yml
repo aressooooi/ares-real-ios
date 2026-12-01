@@ -1,0 +1,21 @@
+name: Build ARES REAL for Appetize
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build iOS Simulator app
+        run: |
+          xcodebuild \
+            -project proje.xcodeproj \
+            -scheme AresReal \
+            -sdk iphonesimulator \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
